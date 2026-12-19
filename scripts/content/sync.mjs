@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {
   copyFileSync,
@@ -444,6 +445,13 @@ function createRewriter({product, source, manifest, locale, sourceFile, outputFi
     const outputPath = path.join(STATIC_GENERATED_ROOT, product.id, repositoryPath);
     ensureDirectory(path.dirname(outputPath));
     copyFileSync(assetPath, outputPath);
+    // Keep original links valid for cached pages.
+    // Use the animated WebP only while it matches the source GIF.
+    if (product.id === 'x-anylabeling' && repositoryPath === 'examples/counting/geco2/.data/demo.gif') {
+      const hash = createHash('sha256').update(readFileSync(assetPath)).digest('hex').slice(0, 12);
+      const optimized = `img/demos/geco2-${hash}.webp`;
+      if (existsSync(path.join(SITE_ROOT, 'static', optimized))) return `/${optimized}`;
+    }
     return `/generated/${product.id}/${repositoryPath}`;
   }
 

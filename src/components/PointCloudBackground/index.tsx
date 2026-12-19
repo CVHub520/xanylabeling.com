@@ -6,6 +6,7 @@ export default function PointCloudBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dataUrl = useBaseUrl('/data/pointcloud-hero.bin');
   const compressedDataUrl = useBaseUrl('/data/pointcloud-hero.dat');
+  const mobileDataUrl = useBaseUrl('/data/pointcloud-hero-mobile.dat');
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -16,16 +17,20 @@ export default function PointCloudBackground() {
     let cancelled = false;
 
     async function setup() {
+      const mobile = window.matchMedia('(max-width: 600px)').matches;
+      // The mobile gzip already contains every other 9-byte point record.
+      let stride = 1;
       async function loadData(): Promise<ArrayBuffer> {
         if (typeof DecompressionStream !== 'undefined') {
           try {
-            const response = await fetch(compressedDataUrl, {signal: controller.signal});
+            const response = await fetch(mobile ? mobileDataUrl : compressedDataUrl, {signal: controller.signal});
             if (!response.ok || !response.body) throw new Error('Point cloud unavailable');
             return await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
           } catch (error) {
             if (controller.signal.aborted) throw error;
           }
         }
+        stride = mobile ? 2 : 1;
         const response = await fetch(dataUrl, {signal: controller.signal});
         if (!response.ok) throw new Error('Point cloud unavailable');
         return response.arrayBuffer();
@@ -36,9 +41,7 @@ export default function PointCloudBackground() {
       ]);
       const data = new DataView(response);
       if (cancelled || data.byteLength % 9 !== 0) return;
-      const mobile = window.matchMedia('(max-width: 600px)').matches;
       const count = Math.floor(data.byteLength / 9);
-      const stride = mobile ? 2 : 1;
       const sampled = Math.ceil(count / stride);
       const positions = new Float32Array(sampled * 3);
       const colors = new Float32Array(sampled * 3);
@@ -122,7 +125,7 @@ export default function PointCloudBackground() {
       controller.abort();
       dispose();
     };
-  }, [compressedDataUrl, dataUrl]);
+  }, [compressedDataUrl, dataUrl, mobileDataUrl]);
 
   return <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />;
 }

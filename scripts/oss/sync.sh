@@ -34,7 +34,17 @@ for prefix in assets/js assets/css zh-Hans/assets/js zh-Hans/assets/css; do
     --checksum --force "${dry_run[@]}"
 done
 
+# The search plugin uses stable URLs, so keep a short cache lifetime.
+for index in search-index.json zh-Hans/search-index.json; do
+  mkdir -p "${compressed_dir}/indexes/$(dirname "$index")"
+  gzip -n -9 -c "build/$index" > "${compressed_dir}/indexes/$index"
+done
+ossutil sync "${compressed_dir}/indexes/" "${bucket}/" \
+  --content-encoding gzip --content-type 'application/json; charset=utf-8' \
+  --cache-control 'public, max-age=86400' --checksum --force "${dry_run[@]}"
+
 ossutil sync build/ "${bucket}/" --delete --checksum --force \
+  --exclude 'search-index.json' --exclude 'zh-Hans/search-index.json' \
   --exclude 'assets/js/**' --exclude 'assets/css/**' \
   --exclude 'zh-Hans/assets/js/**' --exclude 'zh-Hans/assets/css/**' \
   "${dry_run[@]}"

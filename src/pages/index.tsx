@@ -1,4 +1,4 @@
-import {useEffect, useState, type ReactNode} from 'react';
+import {useEffect, useRef, useState, type ComponentProps, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
@@ -340,6 +340,29 @@ function DownloadIcon(): ReactNode {
   );
 }
 
+// preload="none" defers the video itself, but browsers still fetch its poster.
+function DemoVideo({poster, ...props}: ComponentProps<'video'>): ReactNode {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [nearby, setNearby] = useState(false);
+
+  useEffect(() => {
+    if (!ref.current || !('IntersectionObserver' in window)) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearby(true);
+        observer.disconnect();
+      }
+    }, {rootMargin: '320px 0px'});
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return <video {...props} ref={ref} poster={nearby ? poster : undefined} />;
+}
+
 function BackToTop({label}: {label: string}): ReactNode {
   const [visible, setVisible] = useState(false);
 
@@ -462,7 +485,7 @@ function InstitutionMarquee({
                       alt=""
                       width={institution.shape === 'seal' || institution.shape === 'compact' ? 128 : 320}
                       height={institution.shape === 'seal' || institution.shape === 'compact' ? 128 : 112}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       data-shape={institution.shape}
                     />
@@ -554,9 +577,9 @@ export default function Home(): ReactNode {
           <div className={styles.storyList}>
             <article className={styles.storyRow}>
               <div className={styles.storyVisual}>
-                <video controls muted playsInline preload="none" poster={modelFirstPassPoster} aria-label={copy.stories[0].mediaLabel}>
+                <DemoVideo controls muted playsInline preload="none" poster={modelFirstPassPoster} aria-label={copy.stories[0].mediaLabel}>
                   <source src={modelFirstPassVideo} type="video/mp4" />
-                </video>
+                </DemoVideo>
               </div>
               <div className={styles.storyCopy}>
                 <p className={styles.storyIndex}>{copy.stories[0].index}</p>
@@ -584,9 +607,9 @@ export default function Home(): ReactNode {
 
             <article className={styles.storyRow}>
               <div className={styles.storyVisual}>
-                <video controls muted playsInline preload="none" poster={trainingPoster} aria-label={copy.stories[2].mediaLabel}>
+                <DemoVideo controls muted playsInline preload="none" poster={trainingPoster} aria-label={copy.stories[2].mediaLabel}>
                   <source src={trainingVideo} type="video/mp4" />
-                </video>
+                </DemoVideo>
               </div>
               <div className={styles.storyCopy}>
                 <p className={styles.storyIndex}>{copy.stories[2].index}</p>
@@ -637,7 +660,7 @@ export default function Home(): ReactNode {
               {recentFeatures.map((feature) => (
                 <article key={feature.title} className={styles.recentCard}>
                   <div className={styles.videoFrame}>
-                    <video
+                    <DemoVideo
                       controls
                       muted
                       playsInline
@@ -645,7 +668,7 @@ export default function Home(): ReactNode {
                       poster={withBaseUrl(feature.poster)}
                       aria-label={`${feature.title} ${copy.demoLabel}`}>
                       <source src={feature.video} type="video/mp4" />
-                    </video>
+                    </DemoVideo>
                   </div>
                   <div className={styles.recentCopy}>
                     <p className={styles.cardEyebrow}>{feature.eyebrow}</p>
