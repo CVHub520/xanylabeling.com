@@ -4,7 +4,7 @@
     "x-anylabeling": {
       "repository": "CVHub520/X-AnyLabeling",
       "ref": "main",
-      "sha": "90a5045d02d3af81bf7c06c8092e4eaf1c778c80"
+      "sha": "b4cb7c58525b6c9c92de7425dc788283be58fc97"
     },
     "server": {
       "repository": "CVHub520/X-AnyLabeling-Server",
