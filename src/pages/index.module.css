@@ -1082,3 +1082,62 @@
     -webkit-backdrop-filter: none;
   }
 }
+
+.watchOverview {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border: 1px solid #ffffff70;
+  border-radius: 2rem;
+  padding: 0.8rem 1.2rem;
+  background: #131917ed;
+  box-shadow: 0 6px 24px #0004;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.watchOverview svg { color: #ff9069; }
+.watchOverview:hover { background: #000; }
+
+.overviewDialog {
+  width: min(94vw, 1100px, 148dvh);
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: #111;
+}
+
+.overviewDialog::backdrop { background: #000c; }
+
+.overviewDialog iframe {
+  display: block;
+  border: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.videoBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1rem;
+}
+
+.videoBar a { color: white; }
+
+.videoBar button {
+  width: 44px;
+  height: 44px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+}

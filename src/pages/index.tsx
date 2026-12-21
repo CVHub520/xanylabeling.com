@@ -210,6 +210,11 @@ const homeCopy = {
     heroAccent: 'Reliable labels out',
     download: 'Download X-AnyLabeling',
     quickStart: 'Read the quick start',
+    watchOverview: 'Watch overview',
+    closeVideo: 'Close video',
+    watchExternal: 'Watch on YouTube',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/60uvhLwkADg?autoplay=1',
+    videoUrl: 'https://www.youtube.com/watch?v=60uvhLwkADg',
     institutionLocale: 'en',
     institutionLabel: 'Trusted by researchers and teams worldwide',
     workspace: 'X-AnyLabeling · Workspace',
@@ -265,6 +270,11 @@ const homeCopy = {
     heroAccent: '到可靠标注',
     download: '下载 X-AnyLabeling',
     quickStart: '阅读快速入门',
+    watchOverview: '观看宣传片',
+    closeVideo: '关闭视频',
+    watchExternal: '在哔哩哔哩观看',
+    embedUrl: 'https://player.bilibili.com/player.html?bvid=BV1pPUxzjEGT&page=1&autoplay=1',
+    videoUrl: 'https://www.bilibili.com/video/BV1pPUxzjEGT',
     institutionLocale: 'zh',
     institutionLabel: '深受全球研究者与团队信赖',
     workspace: 'X-AnyLabeling · 工作区',
@@ -505,6 +515,8 @@ export default function Home(): ReactNode {
   const copy = useLocalizedContent(homeCopy.en, homeCopy.zh);
   const capabilities = useLocalizedContent(capabilitiesEn, capabilitiesZh);
   const recentFeatures = useLocalizedContent(recentFeaturesEn, recentFeaturesZh);
+  const overview = useRef<HTMLDialogElement>(null);
+  const [showPlayer, setShowPlayer] = useState(false);
   const interfaceImage = useBaseUrl('/img/interface-v2.webp');
   const samPoster = useBaseUrl('/img/demos/sam3-poster.webp');
   const modelFirstPassPoster = useBaseUrl('/img/demos/model-first-pass-poster.webp');
@@ -553,6 +565,41 @@ export default function Home(): ReactNode {
                 alt={copy.interfaceAlt}
                 loading="eager"
               />
+              <button
+                type="button"
+                className={styles.watchOverview}
+                aria-haspopup="dialog"
+                onClick={() => {
+                  overview.current?.showModal();
+                  setShowPlayer(true);
+                }}>
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path fill="currentColor" d="M4 2v14l12-7z" />
+                </svg>
+                {copy.watchOverview} · 1:19
+              </button>
+              <dialog
+                ref={overview}
+                className={styles.overviewDialog}
+                aria-label={copy.watchOverview}
+                onClose={() => setShowPlayer(false)}
+                onClick={event => {
+                  if (event.target === event.currentTarget) overview.current?.close();
+                }}>
+                <div className={styles.videoBar}>
+                  <a href={copy.videoUrl} target="_blank" rel="noopener noreferrer">{copy.watchExternal} ↗</a>
+                  <button type="button" aria-label={copy.closeVideo} onClick={() => overview.current?.close()}>×</button>
+                </div>
+                {showPlayer && (
+                  <iframe
+                    title={copy.watchOverview}
+                    src={copy.embedUrl}
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                  />
+                )}
+              </dialog>
             </div>
           </div>
 
