@@ -210,7 +210,7 @@ const homeCopy = {
     heroAccent: 'Reliable labels out',
     download: 'Download X-AnyLabeling',
     quickStart: 'Read the quick start',
-    watchOverview: 'Watch overview',
+    watchOverview: 'Play video',
     closeVideo: 'Close video',
     watchExternal: 'Watch on YouTube',
     embedUrl: 'https://www.youtube-nocookie.com/embed/60uvhLwkADg?autoplay=1',
@@ -218,7 +218,6 @@ const homeCopy = {
     institutionLocale: 'en',
     institutionLabel: 'Trusted by researchers and teams worldwide',
     workspace: 'X-AnyLabeling · Workspace',
-    ready: 'Ready',
     interfaceAlt: 'X-AnyLabeling desktop interface showing multiple annotation shapes',
     loopEyebrow: 'A complete annotation loop',
     loopTitle: 'From model-assisted labeling',
@@ -270,7 +269,7 @@ const homeCopy = {
     heroAccent: '到可靠标注',
     download: '下载 X-AnyLabeling',
     quickStart: '阅读快速入门',
-    watchOverview: '观看宣传片',
+    watchOverview: '播放视频',
     closeVideo: '关闭视频',
     watchExternal: '在哔哩哔哩观看',
     embedUrl: 'https://player.bilibili.com/player.html?bvid=BV1pPUxzjEGT&page=1&autoplay=1',
@@ -278,7 +277,6 @@ const homeCopy = {
     institutionLocale: 'zh',
     institutionLabel: '深受全球研究者与团队信赖',
     workspace: 'X-AnyLabeling · 工作区',
-    ready: '就绪',
     interfaceAlt: '显示多种标注形状的 X-AnyLabeling 桌面界面',
     loopEyebrow: '完整的标注闭环',
     loopTitle: '从模型辅助标注',
@@ -557,7 +555,19 @@ export default function Home(): ReactNode {
               <div className={styles.windowBar}>
                 <div className={styles.windowDots} aria-hidden="true"><span /><span /><span /></div>
                 <div className={styles.windowTitle}>{copy.workspace}</div>
-                <div className={styles.windowStatus}><span /> {copy.ready}</div>
+                <button
+                  type="button"
+                  className={styles.watchOverview}
+                  aria-label={copy.watchOverview}
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    overview.current?.showModal();
+                    setShowPlayer(true);
+                  }}>
+                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M7 5.5a1 1 0 0 1 1.5-.87l11 6.5a1 1 0 0 1 0 1.74l-11 6.5A1 1 0 0 1 7 18.5z" />
+                  </svg>
+                </button>
               </div>
               <img
                 className={styles.interfaceImage}
@@ -565,19 +575,6 @@ export default function Home(): ReactNode {
                 alt={copy.interfaceAlt}
                 loading="eager"
               />
-              <button
-                type="button"
-                className={styles.watchOverview}
-                aria-haspopup="dialog"
-                onClick={() => {
-                  overview.current?.showModal();
-                  setShowPlayer(true);
-                }}>
-                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                  <path fill="currentColor" d="M4 2v14l12-7z" />
-                </svg>
-                {copy.watchOverview} · 1:19
-              </button>
               <dialog
                 ref={overview}
                 className={styles.overviewDialog}

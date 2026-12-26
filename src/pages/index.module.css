@@ -218,20 +218,65 @@
   background: #28c840;
 }
 
-.windowStatus {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.62rem;
+.watchOverview {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-right: -0.5rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-.windowStatus span {
-  width: 0.38rem;
-  height: 0.38rem;
+.watchOverview svg {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
   border-radius: 50%;
-  background: #25c875;
-  box-shadow: 0 0 0 3px rgba(37, 200, 117, 0.13);
+  color: white;
+  background: #343943;
+}
+
+.watchOverview:focus-visible svg {
+  outline: 3px solid #e76532;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .watchOverview {
+    position: absolute;
+    inset: 0;
+    justify-self: stretch;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+
+  .watchOverview svg {
+    width: clamp(3rem, 5vw, 4rem);
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0.85rem;
+    border: 1px solid #ffffff80;
+    background: rgb(20 24 28 / 76%);
+    box-shadow: 0 4px 18px #0003;
+    opacity: 0;
+  }
+
+  .watchOverview:hover svg,
+  .watchOverview:focus-visible svg {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .watchOverview svg {
+    transition: opacity 160ms ease;
+  }
 }
 
 .interfaceImage {
@@ -1082,29 +1127,6 @@
     -webkit-backdrop-filter: none;
   }
 }
-
-.watchOverview {
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-  border: 1px solid #ffffff70;
-  border-radius: 2rem;
-  padding: 0.8rem 1.2rem;
-  background: #131917ed;
-  box-shadow: 0 6px 24px #0004;
-  color: white;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.watchOverview svg { color: #ff9069; }
-.watchOverview:hover { background: #000; }
 
 .overviewDialog {
   width: min(94vw, 1100px, 148dvh);
