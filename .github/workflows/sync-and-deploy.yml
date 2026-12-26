@@ -65,67 +65,20 @@ jobs:
           echo "repository=${source_repository}" >> "${GITHUB_OUTPUT}"
           echo "sha=${source_sha}" >> "${GITHUB_OUTPUT}"
 
-      - name: Update content lock
-        env:
-          PRODUCT_ID: ${{ steps.source.outputs.product_id }}
-          SOURCE_REPOSITORY: ${{ steps.source.outputs.repository }}
-          SOURCE_SHA: ${{ steps.source.outputs.sha }}
-        run: |
-          node scripts/content/update-lock.mjs \
-            "${PRODUCT_ID}" \
-            "${SOURCE_SHA}" \
-            "${SOURCE_REPOSITORY}"
-
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Type-check locked content
-        env:
-          CONTENT_SOURCE_MODE: locked
-          GITHUB_TOKEN: ${{ github.token }}
-        run: npm run typecheck
-
-      - name: Build locked content
-        env:
-          CONTENT_SOURCE_MODE: locked
-          GITHUB_TOKEN: ${{ github.token }}
-        run: npm run build
-
-      - name: Verify production build
-        run: |
-          set -euo pipefail
-          test -f build/index.html
-          test -f build/zh-Hans/index.html
-          test -f build/docs/x-anylabeling/get_started/index.html
-          test -f build/zh-Hans/docs/x-anylabeling/get_started/index.html
-          file_count=$(find build -type f | wc -l)
-          if (( file_count < 100 )); then
-            echo "Unexpectedly small production build: ${file_count} files" >&2
-            exit 1
-          fi
-          git diff --check
-
-      - name: Commit content lock
+      - name: Sync, validate, and commit locked content
         env:
           PRODUCT_ID: ${{ steps.source.outputs.product_id }}
+          SOURCE_REPOSITORY: ${{ steps.source.outputs.repository }}
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
-        run: |
-          set -euo pipefail
-          if git diff --quiet -- content/content.lock.json; then
-            echo "Content lock is already current"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/content.lock.json
-          git commit -m "📚 docs(content): sync ${PRODUCT_ID} to ${SOURCE_SHA:0:7}"
-          git push
+          WEBSITE_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/content/sync-and-validate.sh
 
       - name: Install ossutil
         run: |
