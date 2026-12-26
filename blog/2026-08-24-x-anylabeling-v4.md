@@ -4,10 +4,10 @@ title: "X-AnyLabeling v4: Building a Unified Data Engine for Human-in-the-Loop V
 description: X-AnyLabeling v4 connects AI-assisted annotation, human review, model training, dedicated workflows, and remote inference through a unified data representation.
 authors: [cvhub]
 tags: [x-anylabeling, v4, computer-vision, data-annotation]
-image: https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/X-AnyLabeling%20%E5%AE%98%E7%BD%91.png
+image: /img/blog/v4/cover.webp
 ---
 
-![X-AnyLabeling](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/X-AnyLabeling%20%E5%AE%98%E7%BD%91.png)
+![X-AnyLabeling](/img/blog/v4/cover.webp)
 
 Modern vision models can detect an object, segment it, track it through a video, read the text inside it, or describe it in natural language. Yet producing a reliable dataset is still much harder than running inference once. Predictions arrive in incompatible forms; model errors must be corrected without discarding useful work; relationships between objects need to survive export; and every accepted annotation should remain traceable to the image, frame, or document from which it came.
 
@@ -72,7 +72,7 @@ The smallest editable unit in X-AnyLabeling is a **shape**. A shape combines geo
 | Circle | Center and radius | Cells, holes, gauges, circular parts |
 | Cuboid | Constrained 2.5D projection | Vehicles, packages, shelves, spatial perception |
 
-![The native annotation objects in X-AnyLabeling](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/X-AnyLabeling%20%E5%AE%98%E6%96%B9%E4%BA%A7%E5%93%81%E5%9B%BE.png)
+![The native annotation objects in X-AnyLabeling](/img/blog/v4/interface.webp)
 
 *Figure 1. Geometry is kept deliberately small and composable. Task-specific meaning is carried by attributes and relationships rather than by inventing a new canvas object for every model.*
 
@@ -94,11 +94,11 @@ In an interactive system, the representation must support correction efficiently
 
 Polygon creation illustrates the same principle. Point-by-point drawing is precise but expensive for long boundaries. The brush mode samples a continuous mouse path and closes the contour near its starting point. The magic-wand mode grows a connected region according to color similarity, providing a lightweight alternative for clear foreground-background boundaries without loading a model.
 
-![Brush-based polygon creation](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E7%94%BB%E7%AC%94.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/brush.webp" src="/img/blog/v4/brush.mp4" aria-label="Brush-based polygon creation" style={{width: "100%", aspectRatio: "960/516"}} />
 
 *Figure 2. The brush converts a continuous gesture into polygon vertices, reducing interaction cost while retaining an editable vector boundary.*
 
-![Magic-wand polygon creation](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E9%AD%94%E6%9C%AF%E6%A3%92.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/wand.webp" src="/img/blog/v4/wand.mp4" aria-label="Magic-wand polygon creation" style={{width: "100%", aspectRatio: "960/516"}} />
 
 *Figure 3. The magic wand uses local pixel connectivity and color similarity. It is useful when a full segmentation model would be unnecessary overhead.*
 
@@ -153,7 +153,7 @@ Once annotations accumulate, the main questions change. Are any classes missing?
 
 The data overview recomputes statistics from project JSON files and exposes two levels of inspection: a label-by-shape summary and a row-level object table. A suspicious row can link back to its source image, creating a short loop from aggregate anomaly to local correction.
 
-![Dataset-level label statistics](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%95%B0%E6%8D%AE%E6%80%BB%E8%A7%88%EF%BC%9A%E6%A0%87%E7%AD%BE%E7%BB%9F%E8%AE%A1.png)
+![Dataset-level label statistics](/img/blog/v4/stats.webp)
 
 *Figure 4. Counts are useful only if they lead back to inspectable samples. The overview connects summary statistics to individual annotations.*
 
@@ -176,7 +176,7 @@ No format can preserve every internal attribute equally well. A conversion is th
 
 ## From primitives to task families
 
-![Overview of supported task and model families](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E4%BB%BB%E5%8A%A1%E6%94%AF%E6%8C%81%E6%A8%A1%E5%9E%8B%E6%80%BB%E8%A7%88.png)
+![Overview of supported task and model families](/img/blog/v4/models.webp)
 
 *Figure 5. Models are grouped by the kind of evidence they produce, but their results converge on the same editable project representation.*
 
@@ -204,7 +204,7 @@ Semantic segmentation assigns a class to every pixel but does not distinguish in
 
 General-purpose segmentation models—including the SAM family, SAM-HQ, EdgeSAM, EfficientViT-SAM, and MobileSAM—reduce the cost of producing an initial boundary. A point or box prompt yields a mask; polygon and brush tools handle the local corrections that remain.
 
-![Instance segmentation in the editable canvas](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%AE%9E%E4%BE%8B%E5%88%86%E5%89%B2.jpg)
+![Instance segmentation in the editable canvas](/img/blog/v4/instance.webp)
 
 *Figure 6. Interactive segmentation is valuable when a predicted mask can be corrected as an ordinary polygon instead of accepted or rejected as a whole.*
 
@@ -220,7 +220,7 @@ X-AnyLabeling uses a consistent `group_id` across frames to represent identity f
 
 Interactive video segmentation concentrates human input on a small number of frames. With SAM 2, a user identifies a target using positive/negative points or a box, and the model propagates its mask through time. New prompts at a drifted or occluded frame can correct subsequent propagation. SAM 3 extends the interaction toward concept-driven discovery and tracking, where a text description may refer to multiple matching instances across a video.
 
-![Concept-driven video segmentation with SAM 3](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/SAM%203%20%E7%9A%84%E6%A6%82%E5%BF%B5%E9%A9%B1%E5%8A%A8%E8%A7%86%E9%A2%91%E5%88%86%E5%89%B2.png)
+![Concept-driven video segmentation with SAM 3](/img/blog/v4/sam3.webp)
 
 *Figure 7. Temporal propagation saves work only when corrections can be injected at the point where drift begins.*
 
@@ -232,7 +232,7 @@ Depth estimation produces a dense continuous field rather than discrete objects.
 
 Counting appears scalar, but a single number is hard to audit. Few-shot counting systems such as GeCo and GeCo2 locate objects similar to one or more examples. By returning visible detections, the final count becomes an aggregation over inspectable evidence. Missed and duplicated instances can be found and corrected rather than hidden behind a number.
 
-![Inspectable outputs for object counting](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/Object-count-compressed.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/count.webp" src="/img/blog/v4/count.mp4" aria-label="Inspectable outputs for object counting" style={{width: "100%", aspectRatio: "960/516"}} />
 
 *Figure 8. A count is more trustworthy when each contributing instance remains visible and editable.*
 
@@ -250,7 +250,7 @@ The image classifier keeps the image preview, class selection, sample navigation
 
 Vision-language models can propose labels from the current candidate set and project instructions. Batch prediction reduces repetitive decisions, but every result returns as editable label state. The workflow is therefore not “ask a VLM for a label”; it is “apply one reviewable decision rule across a dataset.”
 
-<video src="https://github.com/user-attachments/assets/0652adfb-48a4-4219-9b18-16ff5ce31be0" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/0652adfb-48a4-4219-9b18-16ff5ce31be0" width="100%" controls>
 </video>
 
 ### Video classification
@@ -259,7 +259,7 @@ Video classification often means temporal event labeling rather than assigning o
 
 Users can move, trim, split, classify, and describe segments on a zoomable timeline. Frame stepping helps place ambiguous boundaries. A video-capable model may propose event intervals and descriptions, or add descriptions to intervals already chosen by a human. The latter mode is important when temporal boundaries are trusted but semantic summaries are expensive to write.
 
-<video src="https://github.com/user-attachments/assets/33a57390-683d-4a24-b0cf-3668af5f7a13" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/33a57390-683d-4a24-b0cf-3668af5f7a13" width="100%" controls>
 </video>
 
 ### Document parsing
@@ -268,7 +268,7 @@ The PaddleOCR workspace treats images and multi-page PDFs as structured document
 
 Inference can use PaddleOCR's hosted API or a privately deployed X-AnyLabeling-Server. This gives teams a choice between immediate access and data-local execution without changing the review interface.
 
-<video src="https://github.com/user-attachments/assets/0c018b6e-f8e9-4045-bc22-0d388ab4853d" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/0c018b6e-f8e9-4045-bc22-0d388ab4853d" width="100%" controls>
 </video>
 
 ### Visual question answering
@@ -277,7 +277,7 @@ VQA datasets do not share one universal schema. Some require only question and a
 
 A vision-language model can fill a text field using the image, other questions and answers, and existing canvas annotations as context. This enables staged construction: a human can define the question, a model can draft the answer, and a reviewer can reconcile it with already verified detections or classifications.
 
-<video src="https://github.com/user-attachments/assets/53adcff4-b962-41b7-a408-3afecd8d8c82" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/53adcff4-b962-41b7-a408-3afecd8d8c82" width="100%" controls>
 </video>
 
 ### Multimodal conversations
@@ -286,7 +286,7 @@ The chatbot workspace is not intended as a detached general chat client. It bind
 
 Cloud models, local models, and compatible private endpoints share one configuration layer. The same prompt can be applied to a directory with controlled concurrency, but results remain attached to individual samples. Batch generation therefore produces traceable records rather than an unstructured text dump.
 
-<video src="https://github.com/user-attachments/assets/c97b943a-71e6-470c-bb73-b4c8d299687f" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/c97b943a-71e6-470c-bb73-b4c8d299687f" width="100%" controls>
 </video>
 
 ## Closing the loop with training
@@ -310,7 +310,7 @@ expand or repair the dataset
         ↺
 ```
 
-<video src="https://github.com/user-attachments/assets/c0ab2056-2743-4a2c-ba93-13f478d3481e" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/c0ab2056-2743-4a2c-ba93-13f478d3481e" width="100%" controls>
 </video>
 
 This resembles active learning, but the product does not automatically guarantee an optimal sampling policy. The gain depends on how the next batch is selected, how uncertainty is calibrated, and whether reviewers focus on informative failure modes rather than merely accepting high-confidence predictions. The system provides the loop; the data strategy still matters.
@@ -368,7 +368,7 @@ Some datasets require several models and a human decision between them. A custom
 
 Consider referring-expression data. One pipeline could use RAM++ to propose candidate categories, Grounding DINO to locate instances, and a vision-language model to generate an initial expression from the full image or a target crop. A reviewer then corrects the box and text and checks whether the expression is unique, visually grounded, task-relevant, and factually accurate.
 
-![An example of composing category discovery, grounding, language generation, and human verification](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E8%AE%BA%E6%96%87%E4%B8%8E%E6%A8%A1%E5%9E%8B%E7%A4%BA%E4%BE%8B%E5%9B%BE.png)
+![An example of composing category discovery, grounding, language generation, and human verification](/img/blog/v4/papers.webp)
 
 *Figure 9. The output of one stage becomes structured input to the next. Human review is placed where semantic ambiguity cannot be resolved reliably by geometry alone. Source concept: [GroundingME](https://arxiv.org/abs/2512.17495).*
 
@@ -405,7 +405,7 @@ Interactive latency changes annotator behavior. If image switching is slow, user
 - Downloads, model refreshes, and batch inference run in worker threads with improved cancellation, cleanup, and GPU-memory release.
 - Selection among overlapping objects prioritizes nearby editable vertices and edges, reducing the need to hide or move other shapes.
 
-![Selection among overlapping canvas objects](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/Canvas-selected-compressed.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/selection.webp" src="/img/blog/v4/selection.mp4" aria-label="Selection among overlapping canvas objects" style={{width: "100%", aspectRatio: "960/516"}} />
 
 *Figure 10. Small interaction-level optimizations compound because object selection occurs far more frequently than model installation or export.*
 

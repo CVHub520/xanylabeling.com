@@ -38,6 +38,7 @@ ossutil set-props "${common[@]}" \
   --include "*.ico" \
   --include "*.jpeg" \
   --include "*.jpg" \
+  --include "*.mp4" \
   --include "*.png" \
   --include "*.svg" \
   --include "*.webp" \

@@ -4,10 +4,10 @@ title: 智能标注工具 X-AnyLabeling v4 全面升级：迈向 AI 时代的数
 description: X-AnyLabeling v4 以统一的数据原语连接智能标注、人工审核、模型训练、专用工作流与远程推理。
 authors: [cvhub]
 tags: [x-anylabeling, v4, 计算机视觉, 数据标注]
-image: https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/X-AnyLabeling%20%E5%AE%98%E7%BD%91.png
+image: /img/blog/v4/cover.webp
 ---
 
-![](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/X-AnyLabeling%20%E5%AE%98%E7%BD%91.png)
+![](/img/blog/v4/cover.webp)
 
 [X-AnyLabeling](https://xanylabeling.com/zh-Hans/) 是一款 AI 原生的轻量、高效、统一跨平台桌面应用，面向个人开发者及中小团队，为文本、文档、图像、视频及多模态数据提供开箱即用的智能辅助标注能力，打通数据标注、模型推理、算法训练的一站式闭环。
 
@@ -37,7 +37,7 @@ X-AnyLabeling 支持标签自动保存，也可以将 JSON 标注结果统一输
 
 ### 对象
 
-![](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/X-AnyLabeling%20%E5%AE%98%E6%96%B9%E4%BA%A7%E5%93%81%E5%9B%BE.png)
+![](/img/blog/v4/interface.webp)
 
 在 X-AnyLabeling 中，每一个最小标注单元称为一个**对象**（`shape`）。
 
@@ -61,11 +61,11 @@ X-AnyLabeling 支持标签自动保存，也可以将 JSON 标注结果统一输
 
 第一种是**画笔模式**。用户可以单击确定起点后，沿对象边缘移动鼠标即可自动添加顶点，移动回起点附近时会自动闭合轮廓，全程无需点击鼠标，一气呵成。
 
-![画笔](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E7%94%BB%E7%AC%94.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/brush.webp" src="/img/blog/v4/brush.mp4" aria-label="画笔" style={{width: "100%", aspectRatio: "960/516"}} />
 
 第二种是**魔法棒模式**。用户只需在目标上按住鼠标左键，预览会显示与起始像素连通且颜色相近的区域；保持按下并向任意方向拖动，直到满意后单击右键，即可完成对象创建。全程无需加载模型或消耗算力，适用于背景纯色、边缘清晰的简单目标，比如色块、纯色物体轮廓这类不需要模型介入就能快速圈出的场景。
 
-![魔法棒](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E9%AD%94%E6%9C%AF%E6%A3%92.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/wand.webp" src="/img/blog/v4/wand.mp4" aria-label="魔法棒" style={{width: "100%", aspectRatio: "960/516"}} />
 
 （2）对象属性
 
@@ -129,11 +129,11 @@ X-AnyLabeling 同样提供了强大的对象搜索功能。右侧搜索框支持
 
 对于长时间进行标注作业的用户，界面舒适度会直接影响其专注力。X-AnyLabeling 现提供三种不同的主题模式，可跟随系统，也能固定为浅色或深色。
 
-![主题](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E4%B8%BB%E9%A2%98.png)
+![主题](/img/blog/v4/theme.webp)
 
 此外，界面现已支持中文、英文、日文和韩文四种语言，满足不同地区用户的使用需求，后续还将陆续扩展更多语种。
 
-![语言](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E8%AF%AD%E8%A8%80.png)
+![语言](/img/blog/v4/language.webp)
 
 不仅如此，我们还将大量常用功能和参数集中整合到统一的设置面板中。用户只需点击 GUI 主窗口右侧面板的齿轮图标，即可随时打开设置面板并即时调整，无需修改配置文件或重启应用：
 
@@ -145,7 +145,7 @@ X-AnyLabeling 同样提供了强大的对象搜索功能。右侧搜索框支持
 | 工具 | 调整旋转角度步长、画笔采样、魔术棒容差、长方体深度、掩码显示 | 旋转目标、分割与透视物体 |
 | 系统 | 语言、主题、字体、更改模型下载源、日志和图像内存策略 | 不同系统环境与团队偏好 |
 
-![设置](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E8%AE%BE%E7%BD%AE.png)
+![设置](/img/blog/v4/settings.webp)
 
 ### 视图
 
@@ -155,33 +155,33 @@ X-AnyLabeling 同样提供了强大的对象搜索功能。右侧搜索框支持
 
 （1）`Opacity`：用于实时调整对象与掩码的透明度，标签文字仍会保持清晰。
 
-![调节对象透明度](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E8%B0%83%E8%8A%82%E5%AF%B9%E8%B1%A1%E9%80%8F%E6%98%8E%E5%BA%A6.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/opacity.webp" src="/img/blog/v4/opacity.mp4" aria-label="调节对象透明度" style={{width: "100%", aspectRatio: "960/516"}} />
 
 （2）`Brightness`：用于实时调整画布亮度，只改变底图的显示效果，不会修改原始图像。面对曝光不足或整体偏暗的图片时，可以适当提亮画面，让目标细节更容易辨认。
 
-![调节画布亮度](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E8%B0%83%E8%8A%82%E7%94%BB%E5%B8%83%E4%BA%AE%E5%BA%A6.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/brightness.webp" src="/img/blog/v4/brightness.mp4" aria-label="调节画布亮度" style={{width: "100%", aspectRatio: "960/516"}} />
 
 （3）`Contrast`：用于实时调整画布对比度，同样不会修改原始图像。当目标与背景较为接近、边缘不够清晰时，可以通过增强对比度帮助区分。
 
-![调节画布对比度](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E8%B0%83%E8%8A%82%E7%94%BB%E5%B8%83%E5%AF%B9%E6%AF%94%E5%BA%A6.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/contrast.webp" src="/img/blog/v4/contrast.mp4" aria-label="调节画布对比度" style={{width: "100%", aspectRatio: "960/516"}} />
 
 把局部看清之后，下一步是快速找到它。在上方菜单栏视图下拉框或直接按下 `F9` 即可打开**导航器**：缩略图中的红框代表主画布当前可见区域，单击目标位置或拖动红框，就能在高分辨率图像中快速跳转。
 
-![导航器](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%AF%BC%E8%88%AA%E5%99%A8.png)
+![导航器](/img/blog/v4/navigator.webp)
 
 进入复核阶段后，Loop 与 Zoom 可以省去反复寻找下一个目标的动作。
 
 （1）`Loop`：按下 `Ctrl+Shift+C`，程序会按照对象顺序逐个选中，适合连续修改标签、属性或群组，而不必在对象列表与画布之间反复寻找。
 
-![Loop：逐个选中对象](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/Loop-compressed.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/loop.webp" src="/img/blog/v4/loop.mp4" aria-label="Loop：逐个选中对象" style={{width: "100%", aspectRatio: "960/516"}} />
 
 （2）`Zoom`：按下 `Ctrl+Shift+N`，程序会依次放大并居中显示每个对象，同时提示当前进度，更适合检查小目标、边界贴合与类别是否正确。如果只想临时查看某一处细节，也可以按住 `Ctrl` 滚动鼠标滚轮进行局部缩放。
 
-![Zoom：逐个放大对象](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/Zoom-compressed.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/zoom.webp" src="/img/blog/v4/zoom.mp4" aria-label="Zoom：逐个放大对象" style={{width: "100%", aspectRatio: "960/516"}} />
 
 最后，如果检查需要一张参考图，**对比视图**可以把另一目录中的同名图像与当前画面放在一起，通过可拖动的分割线查看差异。右上角菜单栏文件下拉框或直接按 `Ctrl+Alt+C` 选择对比目录后，即可用于红外与可见光对照、原图与掩码核验，或图像增强前后的效果比较。
 
-![对比视图](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%AF%B9%E6%AF%94%E8%A7%86%E5%9B%BE.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/compare.webp" src="/img/blog/v4/compare.mp4" aria-label="对比视图" style={{width: "100%", aspectRatio: "960/516"}} />
 
 从调整显示、定位区域，到逐个复核和前后对照，这些视图能力没有增加额外的标注步骤，却能让许多原本反复进行的观察动作更顺手。看清数据之后，接下来就可以借助统计、裁剪等效率工具，把检查结果进一步整理出来。
 
@@ -201,7 +201,7 @@ X-AnyLabeling 同样提供了强大的对象搜索功能。右侧搜索框支持
 
 （6）**画布对象选中算法**：优化重叠与嵌套对象的选择逻辑，通过优先判断更接近的顶点和可编辑边缘，帮助用户在多层对象相互覆盖时快速选中目标，无需反复隐藏或移动其他对象。
 
-![画布对象选中](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/Canvas-selected-compressed.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/selection.webp" src="/img/blog/v4/selection.mp4" aria-label="画布对象选中" style={{width: "100%", aspectRatio: "960/516"}} />
 
 > 更多优化详情请参考官方更新日志。
 
@@ -219,11 +219,11 @@ X-AnyLabeling 同样提供了强大的对象搜索功能。右侧搜索框支持
 
 默认的标签统计表以标签为行、对象类型为列，最后给出每个标签的总数和整个任务的总计：
 
-![数据总览：标签统计](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%95%B0%E6%8D%AE%E6%80%BB%E8%A7%88%EF%BC%9A%E6%A0%87%E7%AD%BE%E7%BB%9F%E8%AE%A1.png)
+![数据总览：标签统计](/img/blog/v4/stats.webp)
 
 切换到对象明细后，则可以逐条查看文件名、标签、对象类型、KIE 连接关系、群组编号、困难标记、描述、附加标志和顶点坐标：
 
-![数据总览：对象明细](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%95%B0%E6%8D%AE%E6%80%BB%E8%A7%88%EF%BC%9A%E5%AF%B9%E8%B1%A1%E6%98%8E%E7%BB%86.png)
+![数据总览：对象明细](/img/blog/v4/objects.webp)
 
 其中，困难对象会使用醒目的颜色标识，明细表中的一行还可以双击跳回对应图片，形成“统计发现问题—回到原图复核”的闭环。
 
@@ -241,7 +241,7 @@ X-AnyLabeling 同样提供了强大的对象搜索功能。右侧搜索框支持
 
 `group_id` 用于将检测框、关键点或同一实例的多个部件关联起来。**工具 -> 群组编号管理器**（`Alt+G`）支持扫描当前任务中的群组编号，并在指定范围内批量修改或删除对应对象，适用于关键点、KIE 和多目标跟踪等关系型标注。
 
-![群组编号管理器](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E7%BE%A4%E7%BB%84%E7%BC%96%E5%8F%B7%E7%AE%A1%E7%90%86%E5%99%A8.png)
+![群组编号管理器](/img/blog/v4/groups.webp)
 
 （4）**对象转换器**
 
@@ -249,7 +249,7 @@ X-AnyLabeling 同样提供了强大的对象搜索功能。右侧搜索框支持
 
 为此，X-AnyLabeling 提供了统一的批量转换入口：
 
-![对象类型转换器](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%AF%B9%E8%B1%A1%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%E5%99%A8.png)
+![对象类型转换器](/img/blog/v4/convert.webp)
 
 需要注意的是，转换器做的是几何近似，而不是无损格式改写。
 
@@ -274,7 +274,7 @@ X-AnyLabeling 面向视频帧序列提供批量操作，支持以下四种操作
 
 **标签管理器**会汇总当前任务中的标签，支持在指定文件范围内批量重命名或删除标签对象，控制类别显隐并调整标签配色：
 
-![标签管理器](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%A0%87%E7%AD%BE%E7%AE%A1%E7%90%86%E5%99%A8.png)
+![标签管理器](/img/blog/v4/labels.webp)
 
 其中显示设置只作用于当前窗口，不会改变标注中的几何数据，标签变更则会写回标签文件，已锁定对象不会参与删除。
 
@@ -294,13 +294,13 @@ X-AnyLabeling 面向视频帧序列提供批量操作，支持以下四种操作
 
 **数字快捷键管理器**允许把 `0–9` 十个数字键分别绑定到绘制模式与默认标签，配置后用户只需按下已配置的数字键，程序会切换到对应的创建模式，并把预设标签带入下一次对象创建流程。
 
-![数字快捷键管理器](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%95%B0%E5%AD%97%E5%BF%AB%E6%8D%B7%E9%94%AE%E7%AE%A1%E7%90%86%E5%99%A8.png)
+![数字快捷键管理器](/img/blog/v4/shortcuts.webp)
 
 从统计、裁剪和可视化，到几何转换与四类批量管理器，这些工具覆盖了标注数据从检查、加工到交付的完整后处理链路。
 
 ## 任务
 
-![](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E4%BB%BB%E5%8A%A1%E6%94%AF%E6%8C%81%E6%A8%A1%E5%9E%8B%E6%80%BB%E8%A7%88.png)
+![](/img/blog/v4/models.webp)
 
 一个标注平台的任务覆盖度，不能只看它能画几种几何图形。真正决定一项任务能否落地的，是预测结果能否被表达、修正、组织并最终交付：分类需要图像级或对象级的语义标记，检测需要几何位置，姿态估计需要关键点之间的归属关系，文档理解则还需要文本、阅读顺序与字段连接。
 
@@ -346,17 +346,17 @@ X-AnyLabeling 同时支持图像级和对象级的多标签。前者适合场景
 
 X-AnyLabeling 将这类标签作为图像级状态保存，并提供独立的图像分类工作区，详情可见后续工作流。
 
-![单标签分类](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%8D%95%E6%A0%87%E7%AD%BE%E5%88%86%E7%B1%BB.png)
+![单标签分类](/img/blog/v4/single-label.webp)
 
 另一方面，多标签分类允许同一个样本同时命中多个非互斥标签。譬如一张街景图既可以包含“夜间”和“雨天”，也可以同时出现“行人”、“车辆”与“交通灯”。
 
-![多标签分类](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%A4%9A%E6%A0%87%E7%AD%BE%E5%88%86%E7%B1%BB.png)
+![多标签分类](/img/blog/v4/multi-label.webp)
 
 （2）对象分类
 
 当一个对象同时有多个彼此独立的属性时，问题就不再是从一张扁平的类别表中选答案。例如，车辆可以同时标注车身颜色和车型，行人可以同时标注是否佩戴眼镜、口罩以及服饰颜色。每个属性都是一个子任务，它们共享同一个对象，却拥有各自的取值空间。
 
-![多任务分类](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%A4%9A%E4%BB%BB%E5%8A%A1%E5%88%86%E7%B1%BB.png)
+![多任务分类](/img/blog/v4/multi-task.webp)
 
 > 多任务分类保留了“属性属于哪个对象”这层关系，比把所有答案展平成一组普通标签更适合细粒度视觉任务。
 
@@ -370,7 +370,7 @@ X-AnyLabeling 将这类标签作为图像级状态保存，并提供独立的图
 
 X-AnyLabeling 支持水平框的创建、编辑、复制、合并与批量管理，并可结合 YOLO、RT-DETR、RF-DETR、D-FINE 等系列模型进行自动预标注，覆盖从人工标注、模型辅助标注到结果复核与导出的完整流程。
 
-![水平目标检测](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%B0%B4%E5%B9%B3%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B.png)
+![水平目标检测](/img/blog/v4/detection.webp)
 
 > 针对超高分辨率与密集小目标场景，平台还可以通过**切片推理**（`SAHI`）保留局部细节，再把分块结果映射回原图进行统一复核。
 
@@ -380,7 +380,7 @@ X-AnyLabeling 支持水平框的创建、编辑、复制、合并与批量管理
 
 X-AnyLabeling 支持通过鼠标快速调整旋转框，同时也支持通过快捷键精调旋转角度，并一键导出到 YOLO_OBB 或 DOTA 等格式。
 
-![旋转目标检测](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%97%8B%E8%BD%AC%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B.png)
+![旋转目标检测](/img/blog/v4/rotation.webp)
 
 （3）开放词汇检测
 
@@ -400,7 +400,7 @@ X-AnyLabeling 将文本提示、视觉提示以及无提示检测统一集成到
 
 在 X-AnyLabeling 中，用户可以通过多边形对不同语义区域进行精细标注与编辑，并进一步生成二值或多类别掩码，在保留轮廓可编辑性的同时满足语义分割模型的训练需求。
 
-![语义分割](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2.png)
+![语义分割](/img/blog/v4/semantic.webp)
 
 （2）实例分割
 
@@ -408,7 +408,7 @@ X-AnyLabeling 将文本提示、视觉提示以及无提示检测统一集成到
 
 由于逐像素描绘复杂轮廓通常具有较高的人工成本，X-AnyLabeling 集成了 SAM 1/2/3、SAM-HQ、EdgeSAM、MobileSAM 等多种通用分割模型。用户可以通过点、框等交互提示快速生成目标掩码，再结合多边形编辑、编辑笔刷等工具对局部边界进行修正，从而将模型预测与人工精修结合起来，显著降低复杂轮廓的标注成本。
 
-![实例分割](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%AE%9E%E4%BE%8B%E5%88%86%E5%89%B2.jpg)
+![实例分割](/img/blog/v4/instance.webp)
 
 （3）图像抠图
 
@@ -416,7 +416,7 @@ X-AnyLabeling 将文本提示、视觉提示以及无提示检测统一集成到
 
 因此，抠图的交付物更接近带 Alpha 通道的透明前景，可直接用于图像合成、商品素材制作、人像背景替换与视觉特效。X-AnyLabeling 将抠图结果单独保存为透明图像，避免将连续透明度强行压缩成多边形边界。
 
-![图像抠图](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%9B%BE%E5%83%8F%E6%8A%A0%E5%9B%BE.png)
+![图像抠图](/img/blog/v4/matting.webp)
 
 ### 跟踪
 
@@ -428,7 +428,7 @@ X-AnyLabeling 将文本提示、视觉提示以及无提示检测统一集成到
 
 在 X-AnyLabeling 中，轨迹 ID 通过跨帧保持一致的 `group_id` 进行管理，可用于水平框、旋转框、实例掩码以及姿态等多种标注对象。平台支持结合自动跟踪模型传播目标轨迹，并通过群组管理、逐帧复核和批量编辑对跟踪结果进行人工修正，最终可导出为 MOT、MOTS 等时序标注格式。
 
-![多目标跟踪](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%A4%9A%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/tracking.webp" src="/img/blog/v4/tracking.mp4" aria-label="多目标跟踪" style={{width: "100%", aspectRatio: "716/402"}} />
 
 （2）交互式视频分割
 
@@ -436,7 +436,7 @@ X-AnyLabeling 将文本提示、视觉提示以及无提示检测统一集成到
 
 在这一方向上，SAM 2 主要面向特定目标的视频分割与持续跟踪；SAM 3 则进一步引入概念驱动的视频分割能力，允许用户通过文本描述在视频中持续发现并跟踪符合语义条件的多个实例。前者强调对已指定目标的时序传播，后者则进一步将开放词汇理解能力扩展到了视频场景。
 
-![SAM 3 的概念驱动视频分割](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/SAM%203%20%E7%9A%84%E6%A6%82%E5%BF%B5%E9%A9%B1%E5%8A%A8%E8%A7%86%E9%A2%91%E5%88%86%E5%89%B2.png)
+![SAM 3 的概念驱动视频分割](/img/blog/v4/sam3.webp)
 
 ### 描述
 
@@ -448,7 +448,7 @@ X-AnyLabeling 将文本提示、视觉提示以及无提示检测统一集成到
 
 在 X-AnyLabeling 中，用户可以借助视觉语言模型（`Vision Language Models, VLMs`）自动生成图像描述，并直接对生成结果进行编辑、复核和保存。通过统一的提示模板，还可以进一步约束描述的内容、粒度与输出格式，并结合人工校对修正小目标、场景文字、空间关系及专业术语等容易出现偏差的信息，从而构建质量更加稳定的图文数据。
 
-![图像描述](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%9B%BE%E5%83%8F%E6%8F%8F%E8%BF%B0.png)
+![图像描述](/img/blog/v4/caption.webp)
 
 （2）图像标记
 
@@ -456,7 +456,7 @@ X-AnyLabeling 将文本提示、视觉提示以及无提示检测统一集成到
 
 X-AnyLabeling 集成了 RAM、RAM++ 等图像标记模型，可自动为整幅图像生成语义标签，并将预测结果直接用于后续编辑与复核。相比基于固定类别集合的多标签分类，开放词汇图像标记能够覆盖更加丰富的视觉概念，更适合大规模数据的自动语义化与内容检索。
 
-![图像标记](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%9B%BE%E5%83%8F%E6%A0%87%E8%AE%B0.png)
+![图像标记](/img/blog/v4/tagging.webp)
 
 ### 计数
 
@@ -464,7 +464,7 @@ X-AnyLabeling 集成了 RAM、RAM++ 等图像标记模型，可自动为整幅�
 
 以 GeCo、GeCo2 等少样本计数模型为例，用户只需提供一个或少量参考目标，模型即可在图像中自动搜索并定位具有相似视觉特征的实例，无需针对每一种新类别重新训练专用检测器。这种基于示例的交互方式，使目标计数能够更灵活地适配长尾类别和临时新增的统计需求。
 
-![目标计数](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/Object-count-compressed.gif)
+<video controls playsInline muted loop preload="none" loading="lazy" poster="/img/blog/v4/count.webp" src="/img/blog/v4/count.mp4" aria-label="目标计数" style={{width: "100%", aspectRatio: "960/516"}} />
 
 ### 估计
 
@@ -476,7 +476,7 @@ X-AnyLabeling 集成了 RAM、RAM++ 等图像标记模型，可自动为整幅�
 
 在 X-AnyLabeling 中，可以通过统一的 `group_id` 将目标框与对应关键点进行关联，从而准确表达每组关键点所属的具体实例，并在密集、多目标场景中保持姿态标注结构的一致性。
 
-![人体姿态估计](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E4%BA%BA%E4%BD%93%E5%A7%BF%E6%80%81%E4%BC%B0%E8%AE%A1.png)
+![人体姿态估计](/img/blog/v4/pose.webp)
 
 （2）人脸估计
 
@@ -484,7 +484,7 @@ X-AnyLabeling 集成了 RAM、RAM++ 等图像标记模型，可自动为整幅�
 
 在 X-AnyLabeling 中，人脸框与对应的关键点可以通过统一的 `group_id` 进行关联，从而在多人场景中保持清晰的实例归属关系，并支持整组移动、隐藏、编辑与复核。
 
-![人脸检测与关键点](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E4%BA%BA%E8%84%B8%E6%A3%80%E6%B5%8B%E4%B8%8E%E5%85%B3%E9%94%AE%E7%82%B9.png)
+![人脸检测与关键点](/img/blog/v4/face.webp)
 
 （3）深度估计
 
@@ -492,7 +492,7 @@ X-AnyLabeling 集成了 RAM、RAM++ 等图像标记模型，可自动为整幅�
 
 X-AnyLabeling 支持 Depth Anything 等深度估计模型，并可将预测结果以灰度图或伪彩色图的形式进行可视化与保存，方便用户与原始图像进行对照检查。
 
-![深度估计](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%B7%B1%E5%BA%A6%E4%BC%B0%E8%AE%A1.png)
+![深度估计](/img/blog/v4/depth.webp)
 
 ### 多模态
 
@@ -500,7 +500,7 @@ X-AnyLabeling 支持 Depth Anything 等深度估计模型，并可将预测结�
 
 X-AnyLabeling 支持 Florence-2、Rex-Omni 等多模态视觉模型，可在统一工作流中完成图像描述、目标检测、短语定位、视觉指点、关键点定位、OCR、区域描述等多种任务。例如，可以通过“找到穿红衣服的人”定位对应目标，通过“指出交通灯”获得关键点，也可以针对指定区域生成自然语言描述。
 
-![Rex-Omni 统一的视觉感知任务](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/Rex-Omni%20%E7%BB%9F%E4%B8%80%E7%9A%84%E8%A7%86%E8%A7%89%E6%84%9F%E7%9F%A5%E4%BB%BB%E5%8A%A1.png)
+![Rex-Omni 统一的视觉感知任务](/img/blog/v4/rex.webp)
 
 ### 光学字符识别
 
@@ -512,7 +512,7 @@ X-AnyLabeling 支持 Florence-2、Rex-Omni 等多模态视觉模型，可在统�
 
 X-AnyLabeling 支持 DocLayout-YOLO、PP-DocLayoutV3 等版面分析模型，可将模型预测的版面类别、区域边界等结果直接转换为可编辑的标注对象。用户可以在画布中继续调整区域范围、修正类别并完成结果复核，使模型预测能够直接进入后续的数据标注与文档解析流程。
 
-![文档版面分析](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%96%87%E6%A1%A3%E7%89%88%E9%9D%A2%E5%88%86%E6%9E%90.png)
+![文档版面分析](/img/blog/v4/layout.webp)
 
 （2）关键信息提取
 
@@ -520,7 +520,7 @@ X-AnyLabeling 支持 DocLayout-YOLO、PP-DocLayoutV3 等版面分析模型，可
 
 在 X-AnyLabeling 中，可以使用对象标签表示实体类别，通过 `description` 保存对应的文本内容，并利用 `group_id` 对文字区域进行组织，再通过 KIE 连接显式建立字段之间的关系。这样，文本的位置、内容、语义类别以及实体间的关联都可以统一保存在同一套标注结构中，便于后续编辑、审核与导出。
 
-![关键信息提取](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%85%B3%E9%94%AE%E4%BF%A1%E6%81%AF%E6%8F%90%E5%8F%96.png)
+![关键信息提取](/img/blog/v4/kie.webp)
 
 （3）文本识别
 
@@ -528,7 +528,7 @@ X-AnyLabeling 支持 DocLayout-YOLO、PP-DocLayoutV3 等版面分析模型，可
 
 对于 OCR 数据，实际复核过程中经常出现“文字区域已经准确，仅识别内容需要更新”的情况。针对这类场景，X-AnyLabeling 支持直接复用已有文本区域，无需重新执行检测，即可对选中对象或现有标注批量进行文字识别。这样既能保留人工修正后的几何边界，也可以将复核重点集中在文本内容本身，减少不必要的重复处理。
 
-![文本识别](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%96%87%E6%9C%AC%E8%AF%86%E5%88%AB.png)
+![文本识别](/img/blog/v4/ocr.webp)
 
 （4）文档解析
 
@@ -538,7 +538,7 @@ X-AnyLabeling 提供独立的 PaddleOCR 文档解析工作区，支持图片与�
 
 在模型推理方面，既可以接入 PaddleOCR 官方 API，也可以通过 X-AnyLabeling-Server 在本地或私有环境中完成部署与推理，从而满足不同场景下的数据隐私与部署需求。
 
-![文档解析](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E6%96%87%E6%A1%A3%E8%A7%A3%E6%9E%90.png)
+![文档解析](/img/blog/v4/parsing.webp)
 
 > 文档智能的误差会沿管线级联：版面分块错误会影响任务路由，阅读顺序错误会破坏上下文，识别错误则会进入最终结构。因此，可视化对齐、分块编辑和可追溯的人工修正，与模型本身的识别能力同样重要。
 
@@ -564,7 +564,7 @@ X-AnyLabeling 为这些场景提供了相互独立、又能彼此衔接的专用
 
 因此，这条工作流不仅减少了逐图判断的重复劳动，也将类别设计、模型预分类、人工复核、质量检查和数据交付串联起来，适合快速构建和持续清洗图像分类数据集。
 
-<video src="https://github.com/user-attachments/assets/0652adfb-48a4-4219-9b18-16ff5ce31be0" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/0652adfb-48a4-4219-9b18-16ff5ce31be0" width="100%" controls>
 </video>
 
 ### 视频分类器
@@ -577,7 +577,7 @@ X-AnyLabeling 为这些场景提供了相互独立、又能彼此衔接的专用
 
 完成审核后，时间片段可以继续交付为动作识别、事件检测和视频片段分类所需的数据。整条工作流覆盖了从视频浏览、事件发现、边界精修到数据集整理的过程，使长视频标注不再依赖多个剪辑与表格工具之间的反复切换。
 
-<video src="https://github.com/user-attachments/assets/33a57390-683d-4a24-b0cf-3668af5f7a13" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/33a57390-683d-4a24-b0cf-3668af5f7a13" width="100%" controls>
 </video>
 
 ### PaddleOCR
@@ -594,7 +594,7 @@ PaddleOCR 工作流面向扫描件、拍照文档与多页 PDF。对于这类数
 
 工作区同时保留模型解析与人工校正之间的关系，使结果可以重新解析、持续编辑并按不同用途交付。相比只返回一段 OCR 文本的调用工具，这条工作流进一步覆盖了文档管理、模型解析、结构对齐、人工纠错和成果整理，使复杂文档能够稳定进入知识库、信息抽取和多模态数据生产流程。
 
-<video src="https://github.com/user-attachments/assets/0c018b6e-f8e9-4045-bc22-0d388ab4853d" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/0c018b6e-f8e9-4045-bc22-0d388ab4853d" width="100%" controls>
 </video>
 
 ### 视觉问答
@@ -608,7 +608,7 @@ PaddleOCR 工作流面向扫描件、拍照文档与多页 PDF。对于这类数
 提示模板可以沉淀并复用项目中的标注规范，所有模型输出仍可由人工继续修改。完成审核后，用户可以按需选择字段并导出结构化数据，使同一个工作区既能准备简单的图文问答，也可以承载监督微调、强化学习后训练等任务所需的复杂样本。
 
 
-<video src="https://github.com/user-attachments/assets/53adcff4-b962-41b7-a408-3afecd8d8c82" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/53adcff4-b962-41b7-a408-3afecd8d8c82" width="100%" controls>
 </video>
 
 
@@ -622,7 +622,7 @@ Chatbot 并不是脱离标注数据的通用聊天窗口，而是一条围绕当
 
 对话内容会与对应图片持续关联，并支持在单轮问答与多轮对话数据之间导入、审核和导出。由此，图像描述、视觉问答、数据清洗与对话构建不再停留在即时聊天层面，而成为可以追溯、复用并继续训练的多模态数据资产。
 
-<video src="https://github.com/user-attachments/assets/c97b943a-71e6-470c-bb73-b4c8d299687f" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/c97b943a-71e6-470c-bb73-b4c8d299687f" width="100%" controls>
 </video>
 
 ### 模型训练
@@ -639,7 +639,7 @@ Chatbot 并不是脱离标注数据的通用聊天窗口，而是一条围绕当
 
 训练启动后，任务状态、实时日志、进度和关键评估图表会集中显示，用户可以持续观察模型是否正常收敛，并在发现问题时及时停止。完成训练的模型还可以重新进入 X-AnyLabeling 的自动标注流程，对新数据生成首轮结果，再由人工复核和补充，从而形成“标注—训练—推理—再标注”的迭代闭环。
 
-<video src="https://github.com/user-attachments/assets/c0ab2056-2743-4a2c-ba93-13f478d3481e" width="100%" controls>
+<video preload="none" src="https://github.com/user-attachments/assets/c0ab2056-2743-4a2c-ba93-13f478d3481e" width="100%" controls>
 </video>
 
 ## 扩展服务
@@ -683,7 +683,7 @@ X-AnyLabeling 将自定义模型接入分为两个层次。对于已经完成架
 
 X-AnyLabeling 已具备上述管线所需的模型、对象裁剪、可编辑描述和审核组件。基于这些开放能力，可以进一步开发专用数据流，将候选生成、语义合成、人工标定和质量控制收敛到同一环境中，并按任务需要替换模型、调整规则或扩展交付格式。
 
-![src: https://arxiv.org/abs/2512.17495](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E8%AE%BA%E6%96%87%E4%B8%8E%E6%A8%A1%E5%9E%8B%E7%A4%BA%E4%BE%8B%E5%9B%BE.png)
+![src: https://arxiv.org/abs/2512.17495](/img/blog/v4/papers.webp)
 
 ### 远程推理服务
 
@@ -701,4 +701,4 @@ X-AnyLabeling-Server 同时提供身份认证、请求限流、并发控制、�
 
 X-AnyLabeling 的成长离不开每一位社区伙伴的使用、反馈与贡献。无论是学习交流、功能支持，还是产品合作，都欢迎添加微信 `ww10874`，或扫描下方二维码进一步沟通。添加时请根据需求备注“X-AnyLabeling 学习交流 / 功能支持 / 产品合作”，后续将根据具体需求邀请加入相应交流群或进一步对接。
 
-![微信号](https://obsidian520.oss-cn-shenzhen.aliyuncs.com/obsidian-picture/%E5%BE%AE%E4%BF%A1%E5%8F%B7.jpg)
+![微信号](/img/blog/v4/wechat.webp)
